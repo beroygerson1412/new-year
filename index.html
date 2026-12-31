@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A New Year Letter For Stephanie · 2027</title>
+  <meta name="description" content="A midnight-and-gold vintage envelope love letter welcoming 2027 across the miles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!--
+    ==========================================================================
+    CUSTOMIZATION GUIDE
+    Pure HTML & CSS only (zero JavaScript).
+    Names & dates are set for Stephanie & Gerson (May 25, 2026 -> 2027).
+    Colors, typography, and motion timing live in :root inside styles.css.
+    ==========================================================================
+  -->
+
+  <!-- Hidden CSS-only state machine: Sealed Envelope -> Unfolded Letter -> 2027 Wishes Card -->
+  <input class="state-radio sr-only" type="radio" name="ny-state" id="state-sealed" checked>
+  <input class="state-radio sr-only" type="radio" name="ny-state" id="state-letter">
+  <input class="state-radio sr-only" type="radio" name="ny-state" id="state-wishes">
+
+  <!-- Ambient Midnight Sky & Soft Champagne Glow -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-glow sky-glow--midnight"></div>
+    <div class="sky-glow sky-glow--candle"></div>
+    <div class="sky-vignette"></div>
+  </div>
+
+  <!-- Distant Slow-Blooming Pure CSS Fireworks -->
+  <div class="fireworks" aria-hidden="true">
+    <div class="firework fw-1">
+      <span class="fw-ring fw-ring--a"></span>
+      <span class="fw-ring fw-ring--b"></span>
+    </div>
+    <div class="firework fw-2">
+      <span class="fw-ring fw-ring--a"></span>
+      <span class="fw-ring fw-ring--b"></span>
+    </div>
+    <div class="firework fw-3">
+      <span class="fw-ring fw-ring--a"></span>
+      <span class="fw-ring fw-ring--b"></span>
+    </div>
+  </div>
+
+  <!-- Drifting Golden Sparkles & Champagne Starlight -->
+  <div class="stardust" aria-hidden="true">
+    <span class="speck sp--1"></span>
+    <span class="speck sp--2"></span>
+    <span class="speck sp--3"></span>
+    <span class="speck sp--4"></span>
+    <span class="speck sp--5"></span>
+    <span class="speck sp--6"></span>
+    <span class="speck sp--7"></span>
+    <span class="speck sp--8"></span>
+    <span class="speck sp--9"></span>
+    <span class="speck sp--10"></span>
+    <span class="speck sp--11"></span>
+    <span class="speck sp--12"></span>
+    <span class="speck sp--13"></span>
+    <span class="speck sp--14"></span>
+    <span class="speck sp--15"></span>
+    <span class="speck sp--16"></span>
+    <span class="speck sp--17"></span>
+    <span class="speck sp--18"></span>
+  </div>
+
+  <!-- Delicate Art-Deco Star Garland Across Top -->
+  <header class="star-garland" aria-hidden="true">
+    <svg viewBox="0 0 1440 58" preserveAspectRatio="none">
+      <path d="M-10,12 Q180,48 360,16 T720,20 T1080,16 T1450,12" fill="none" stroke="rgba(212,175,95,0.28)" stroke-width="1.2"/>
+    </svg>
+    <div class="garland-stars">
+      <span class="g-star g-star--1">✦</span>
+      <span class="g-dot g-dot--2"></span>
+      <span class="g-star g-star--3">✦</span>
+      <span class="g-dot g-dot--4"></span>
+      <span class="g-star g-star--5">✦</span>
+      <span class="g-dot g-dot--6"></span>
+      <span class="g-star g-star--7">✦</span>
+      <span class="g-dot g-dot--8"></span>
+      <span class="g-star g-star--9">✦</span>
+    </div>
+  </header>
+
+  <main class="stage" aria-label="A New Year Letter For Stephanie">
+    <!-- ======================================================================
+         VIEW 1: Sealed Heirloom Midnight-Navy Envelope (Opens Flap in 3D!)
+         ====================================================================== -->
+    <section class="view view--sealed" aria-label="Sealed New Year envelope">
+      <p class="env-eyebrow">December 31, 2026 &nbsp;·&nbsp; Welcoming 2027</p>
+
+      <div class="envelope-scene">
+        <!-- Soft grounded drop shadow -->
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <!-- The Physical Keepsake Envelope -->
+        <div class="envelope">
+          <!-- Back panel with shimmering art-deco champagne starburst liner -->
+          <div class="env-back" aria-hidden="true">
+            <svg class="env-liner" viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice" fill="none">
+              <defs>
+                <radialGradient id="linerGlow" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f5df9c" stop-opacity="0.34"/>
+                  <stop offset="65%" stop-color="#8b6928" stop-opacity="0.12"/>
+                  <stop offset="100%" stop-color="#1a1410" stop-opacity="0.9"/>
+                </radialGradient>
+              </defs>
+              <rect width="560" height="360" fill="#1d1812"/>
+              <rect width="560" height="360" fill="url(#linerGlow)"/>
+              <g stroke="#d4af5f" stroke-opacity="0.32" stroke-width="1">
+                <path d="M280,150 L0,0 M280,150 L110,0 M280,150 L220,0 M280,150 L340,0 M280,150 L450,0 M280,150 L560,0"/>
+                <path d="M280,150 L0,110 M280,150 L560,110 M280,150 L0,210 M280,150 L560,210"/>
+                <circle cx="280" cy="150" r="68" stroke-dasharray="4 6"/>
+                <circle cx="280" cy="150" r="118" stroke-opacity="0.22"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Peek of folded ivory letter card nestled inside -->
+          <div class="env-peek-card" aria-hidden="true">
+            <span class="peek-line">Happy New Year, My Love</span>
+          </div>
+
+          <!-- Side & bottom folded midnight-navy flaps forming the pocket -->
+          <div class="env-pocket" aria-hidden="true">
+            <div class="env-flap-left"></div>
+            <div class="env-flap-right"></div>
+            <div class="env-flap-bottom"></div>
+            <!-- Gold foil trim lines along pocket folds -->
+            <svg class="env-trim" viewBox="0 0 560 360" preserveAspectRatio="none" fill="none">
+              <path d="M0,0 L280,196 L560,0" stroke="rgba(226,191,110,0.42)" stroke-width="1.2"/>
+              <path d="M0,360 L236,165 M560,360 L324,165" stroke="rgba(226,191,110,0.28)" stroke-width="1"/>
+              <rect x="10" y="10" width="540" height="340" rx="6" stroke="rgba(212,175,95,0.24)" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <!-- Top 3D hinged triangular envelope flap -->
+          <div class="env-flap-top" aria-hidden="true">
+            <svg class="env-flap-top__svg" viewBox="0 0 560 212" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="flapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e2d48"/>
+                  <stop offset="52%" stop-color="#152036"/>
+                  <stop offset="100%" stop-color="#0f1728"/>
+                </linearGradient>
+              </defs>
+              <polygon points="0,0 560,0 280,206" fill="url(#flapGrad)"/>
+              <polyline points="12,4 280,198 548,4" fill="none" stroke="rgba(235,202,126,0.52)" stroke-width="1.3"/>
+            </svg>
+          </div>
+
+          <!-- Front envelope vintage postage stamp, air-mail postmark & calligraphy address -->
+          <div class="env-front-details">
+            <!-- Top-left corner: Sender & special edition mark -->
+            <div class="env-return">
+              <span class="env-return__kicker">Sent Across The Miles</span>
+              <span class="env-return__name">From Gerson</span>
+              <span class="env-return__date">Day 222 · May 25, 2026</span>
+            </div>
+
+            <!-- Top-right corner: Vintage postage stamp + circular postmark -->
+            <div class="env-postage" aria-hidden="true">
+              <div class="postmark">
+                <span class="postmark__top">DEC 31</span>
+                <span class="postmark__mid">2026</span>
+                <span class="postmark__bot">→ 2027</span>
+              </div>
+              <div class="stamp">
+                <svg viewBox="0 0 56 68" fill="none">
+                  <rect x="2" y="2" width="52" height="64" fill="#182742" stroke="#d4af5f" stroke-width="1.2"/>
+                  <circle cx="28" cy="28" r="14" stroke="#f0d78c" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.75"/>
+                  <path d="M28,12 L30.5,24 L42,28 L30.5,32 L28,44 L25.5,32 L14,28 L25.5,24 Z" fill="#f3dc98"/>
+                  <path d="M28,53 C28,53 20,48 20,44 C20,41.6 22,40 24.2,40 C25.8,40 27.1,41 28,42.3 C28.9,41 30.2,40 31.8,40 C34,40 36,41.6 36,44 C36,48 28,53 28,53 Z" fill="#c94a5b"/>
+                  <text x="28" y="61" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="7.5" letter-spacing="1.4" fill="#f0d78c">2027</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Center Interactive Wax Seal Button ("2027") -->
+            <label class="wax-seal-btn" for="state-letter" aria-label="Break the wax seal and open Stephanie's New Year letter">
+              <span class="wax-seal-btn__halo" aria-hidden="true"></span>
+              <span class="wax-seal-btn__ring">
+                <span class="wax-seal-btn__year">2027</span>
+                <span class="wax-seal-btn__heart" aria-hidden="true">♥</span>
+              </span>
+            </label>
+
+            <!-- Recipient Calligraphy Address -->
+            <div class="env-address">
+              <span class="env-address__label">Especially For</span>
+              <h1 class="env-address__name">Stephanie</h1>
+              <span class="env-address__line" aria-hidden="true"></span>
+              <span class="env-address__sub">A New Year’s Love Letter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clear Primary CTA Below the Envelope -->
+      <div class="sealed-cta-wrap">
+        <label class="open-seal-cta" for="state-letter">
+          <span class="open-seal-cta__dot" aria-hidden="true">✦</span>
+          <span>Break the Seal &amp; Open Letter</span>
+          <span class="open-seal-cta__arrow" aria-hidden="true">→</span>
+        </label>
+        <p class="sealed-whisper">Sealed with love · Open to step into 2027 together</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: Unfolded Vintage Champagne-Ivory New Year Letter
+         ====================================================================== -->
+    <section class="view view--letter" aria-label="Unfolded New Year letter for Stephanie">
+      <article class="letter-card">
+        <!-- Opened envelope lip peeking behind the top edge of the stationery -->
+        <div class="card-env-liner" aria-hidden="true"></div>
+
+        <div class="stationery-sheet">
+          <div class="stationery-frame">
+            <!-- Art-Deco Corner Brackets -->
+            <span class="deco-corner deco-corner--tl" aria-hidden="true"></span>
+            <span class="deco-corner deco-corner--tr" aria-hidden="true"></span>
+            <span class="deco-corner deco-corner--bl" aria-hidden="true"></span>
+            <span class="deco-corner deco-corner--br" aria-hidden="true"></span>
+
+            <!-- Running Header -->
+            <div class="sheet-header">
+              <span>New Year’s Letter · 2027</span>
+              <span>May 25, 2026 — 222 Days</span>
+            </div>
+
+            <!-- Scrollable Letter Content -->
+            <div class="sheet-body-scroll">
+              <!-- Small embossed crest -->
+              <div class="letter-crest" aria-hidden="true">
+                <svg viewBox="0 0 180 42" fill="none">
+                  <line x1="8" y1="21" x2="66" y2="21" stroke="rgba(166,130,54,0.55)" stroke-width="1"/>
+                  <line x1="114" y1="21" x2="172" y2="21" stroke="rgba(166,130,54,0.55)" stroke-width="1"/>
+                  <circle cx="90" cy="21" r="16" stroke="rgba(22,33,54,0.28)" stroke-width="1" stroke-dasharray="2 3"/>
+                  <path d="M90,6 L92.5,17.5 L104,21 L92.5,24.5 L90,36 L87.5,24.5 L76,21 L87.5,17.5 Z" fill="#c9a049"/>
+                  <circle cx="90" cy="21" r="3" fill="#fff7da"/>
+                </svg>
+              </div>
+
+              <h2 class="letter-title">Happy New Year, My Love</h2>
+              <p class="letter-subtitle">Here is to every mile we crossed in 2026—and every moment waiting in 2027.</p>
+
+              <p class="letter-salutation">My Dearest Stephanie,</p>
+
+              <div class="letter-prose">
+                <p class="drop-cap">As the clock gets ready to turn the page from 2026 into 2027, my favorite memory of this entire year is still the day it became <em>us</em>. Since May 25, 2026, these 222 days have quietly become the brightest chapter of my life—even with all the distance sitting between us.</p>
+
+                <p>This year was not always easy to carry across miles and glowing screens. There were nights we wished we could reach out and actually hold each other instead of just saying goodnight through a call. Yet through every busy day, every quiet wait, and every countdown, you stayed patient, gentle, and wonderfully real.</p>
+
+                <p>Thank you for being my favorite hello, my safest conversation at the end of a long day, and the reason 2026 ended up meaning so much to my heart. You turned an ordinary year into a love story I never want to stop writing.</p>
+
+                <p>Walking into 2027, I am not making a long list of resolutions. My biggest wish is simple: to keep loving you louder, choosing you steadier, showing up through every high and low, and counting down the days until this distance finally turns into zero.</p>
+
+                <p>Happy New Year, my love. May 2027 wrap you in peace, good health, soft laughter, and every dream your heart quietly holds—and may I always be right beside you through every single one of them.</p>
+              </div>
+
+              <div class="letter-signoff">
+                <p class="signoff-lead">Into 2027 and every year after,</p>
+                <p class="signoff-script">Gerson</p>
+                <p class="signoff-note">P.S. There is one more little card tucked inside the envelope for you.</p>
+              </div>
+            </div>
+
+            <!-- Pinned Footer Controls -->
+            <div class="sheet-footer">
+              <label class="quiet-btn" for="state-sealed">← Seal Envelope</label>
+              <label class="gold-btn" for="state-wishes">
+                <span>Our 2027 Wishes</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: Bonus Insert Card — 2027 Wishes & Interactive Midnight Toast
+         ====================================================================== -->
+    <section class="view view--wishes" aria-label="Little wishes and promises for 2027">
+      <article class="wishes-card">
+        <div class="stationery-sheet stationery-sheet--midnight">
+          <div class="stationery-frame stationery-frame--gold">
+            <span class="deco-corner deco-corner--tl deco-corner--gold" aria-hidden="true"></span>
+            <span class="deco-corner deco-corner--tr deco-corner--gold" aria-hidden="true"></span>
+            <span class="deco-corner deco-corner--bl deco-corner--gold" aria-hidden="true"></span>
+            <span class="deco-corner deco-corner--br deco-corner--gold" aria-hidden="true"></span>
+
+            <div class="sheet-header sheet-header--gold">
+              <span>Envelope Insert · Keepsake Card</span>
+              <span>Cheers to 2027</span>
+            </div>
+
+            <div class="sheet-body-scroll wishes-scroll">
+              <div class="wishes-heading-wrap">
+                <p class="wishes-kicker">Four Quiet Promises</p>
+                <h2 class="wishes-title">For Our 2027 Together</h2>
+                <p class="wishes-lead">Tucked beneath the same midnight sky—222 days down, forever still ahead.</p>
+              </div>
+
+              <div class="wishes-grid">
+                <div class="wish-tile">
+                  <span class="wish-num">01</span>
+                  <h3>Closing the Distance</h3>
+                  <p>Counting down patiently until there is no screen, no mile, and no goodbye left between us.</p>
+                </div>
+                <div class="wish-tile">
+                  <span class="wish-num">02</span>
+                  <h3>Midnight Calls &amp; Laughs</h3>
+                  <p>More late-night stories, tired voices, shared playlists, and waking up grateful for your message.</p>
+                </div>
+                <div class="wish-tile">
+                  <span class="wish-num">03</span>
+                  <h3>Loving Gently &amp; Steadily</h3>
+                  <p>Listening closely, reassuring warmly, and standing beside each other through every busy season.</p>
+                </div>
+                <div class="wish-tile">
+                  <span class="wish-num">04</span>
+                  <h3>Every 25th Ahead</h3>
+                  <p>Celebrating every monthsary in 2027 with the same grateful heart that started on May 25, 2026.</p>
+                </div>
+              </div>
+
+              <!-- CSS-Only Interactive Midnight Toast Reveal -->
+              <div class="toast-wrap">
+                <input class="sr-only toast-checkbox" type="checkbox" id="toast-toggle">
+                <label class="toast-card" for="toast-toggle">
+                  <span class="toast-prompt">
+                    <span class="toast-badge" aria-hidden="true">✦</span>
+                    <span class="toast-prompt__text">Tap to raise a midnight toast</span>
+                  </span>
+                  <span class="toast-reveal">
+                    <span class="toast-reveal__script">Cheers to Us, Stephanie</span>
+                    <span class="toast-reveal__body">Happy New Year 2027, My Love. Here is to crossing every mile, holding on tight, and loving you deeper every single day. 🥂❤️</span>
+                    <span class="toast-reveal__close">Tuck toast away</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sheet-footer sheet-footer--gold">
+              <label class="quiet-btn quiet-btn--gold" for="state-letter">← Read the Letter</label>
+              <label class="gold-btn" for="state-sealed">
+                <span>Seal &amp; Replay</span>
+                <span class="btn-arrow" aria-hidden="true">↺</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-whisper">Handcrafted with love for Stephanie · Across every mile into 2027</p>
+  </main>
+</body>
+</html>
