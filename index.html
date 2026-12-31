@@ -24,6 +24,8 @@
   <input class="state-radio sr-only" type="radio" name="ny-state" id="state-sealed" checked>
   <input class="state-radio sr-only" type="radio" name="ny-state" id="state-letter">
   <input class="state-radio sr-only" type="radio" name="ny-state" id="state-wishes">
+  <!-- Full-screen Midnight Toast Fireworks & Anime Couple Scene toggle -->
+  <input class="sr-only toast-checkbox" type="checkbox" id="toast-toggle">
 
   <!-- Ambient Midnight Sky & Soft Champagne Glow -->
   <div class="sky-backdrop" aria-hidden="true">
@@ -332,18 +334,12 @@
                 </div>
               </div>
 
-              <!-- CSS-Only Interactive Midnight Toast Reveal -->
+              <!-- CSS-Only Trigger to Launch Full-Screen Fireworks & Midnight Toast -->
               <div class="toast-wrap">
-                <input class="sr-only toast-checkbox" type="checkbox" id="toast-toggle">
                 <label class="toast-card" for="toast-toggle">
                   <span class="toast-prompt">
                     <span class="toast-badge" aria-hidden="true">✦</span>
                     <span class="toast-prompt__text">Tap to raise a midnight toast</span>
-                  </span>
-                  <span class="toast-reveal">
-                    <span class="toast-reveal__script">Cheers to Us, Stephanie</span>
-                    <span class="toast-reveal__body">Happy New Year 2027, My Love. Here is to crossing every mile, holding on tight, and loving you deeper every single day. 🥂❤️</span>
-                    <span class="toast-reveal__close">Tuck toast away</span>
                   </span>
                 </label>
               </div>
@@ -363,5 +359,222 @@
 
     <p class="footer-whisper">Handcrafted with love for Stephanie · Across every mile into 2027</p>
   </main>
+
+  <!-- ========================================================================
+       FULL-SCREEN MIDNIGHT TOAST SCENE: Animated Fireworks + Anime Couple
+       Revealed smoothly when #toast-toggle is checked!
+       ======================================================================== -->
+  <section class="toast-cinema" aria-label="Midnight fireworks celebration for Stephanie and Gerson">
+    <div class="cinema-sky" aria-hidden="true">
+      <div class="cinema-stars"></div>
+      <div class="cinema-horizon-glow"></div>
+    </div>
+
+    <!-- Multi-Layered Launching & Exploding CSS Fireworks -->
+    <div class="cinema-fireworks" aria-hidden="true">
+      <div class="cfw cfw--1">
+        <span class="cfw-rocket"></span>
+        <span class="cfw-flash"></span>
+        <span class="cfw-burst cfw-burst--outer"></span>
+        <span class="cfw-burst cfw-burst--inner"></span>
+      </div>
+      <div class="cfw cfw--2">
+        <span class="cfw-rocket"></span>
+        <span class="cfw-flash"></span>
+        <span class="cfw-burst cfw-burst--outer"></span>
+        <span class="cfw-burst cfw-burst--inner"></span>
+      </div>
+      <div class="cfw cfw--3">
+        <span class="cfw-rocket"></span>
+        <span class="cfw-flash"></span>
+        <span class="cfw-burst cfw-burst--outer"></span>
+        <span class="cfw-burst cfw-burst--inner"></span>
+      </div>
+      <div class="cfw cfw--4">
+        <span class="cfw-rocket"></span>
+        <span class="cfw-flash"></span>
+        <span class="cfw-burst cfw-burst--outer"></span>
+        <span class="cfw-burst cfw-burst--inner"></span>
+      </div>
+      <div class="cfw cfw--5">
+        <span class="cfw-rocket"></span>
+        <span class="cfw-flash"></span>
+        <span class="cfw-burst cfw-burst--outer"></span>
+        <span class="cfw-burst cfw-burst--inner"></span>
+      </div>
+      <div class="cfw cfw--6">
+        <span class="cfw-rocket"></span>
+        <span class="cfw-flash"></span>
+        <span class="cfw-burst cfw-burst--outer"></span>
+        <span class="cfw-burst cfw-burst--inner"></span>
+      </div>
+    </div>
+
+    <!-- Floating Midnight Toast Message in the Starry Sky -->
+    <div class="cinema-message">
+      <p class="cinema-kicker">✦ &nbsp; Happy New Year · 2027 &nbsp; ✦</p>
+      <h2 class="cinema-script">Cheers to Us, Stephanie</h2>
+      <p class="cinema-body">Happy New Year 2027, My Love. Here is to crossing every mile, holding on tight, and loving you deeper every single day. 🥂❤️</p>
+      <p class="cinema-signature">— Always yours, Gerson</p>
+      <label class="cinema-back-btn" for="toast-toggle">← Back to Our Wishes</label>
+    </div>
+
+    <!-- Lakeside Hilltop + Romantic Anime Boy & Girl Silhouette (Inline SVG) -->
+    <div class="cinema-landscape" aria-hidden="true">
+      <svg class="couple-svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" fill="none">
+        <defs>
+          <linearGradient id="waterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1b2646" stop-opacity="0.72"/>
+            <stop offset="50%" stop-color="#0d152a" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#060912" stop-opacity="1"/>
+          </linearGradient>
+          <radialGradient id="coupleAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f8dda0" stop-opacity="0.28"/>
+            <stop offset="48%" stop-color="#e9a8bc" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#0b1224" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="waterReflectGold" cx="30%" cy="0%" r="48%">
+            <stop offset="0%" stop-color="#f7dca0" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#f7dca0" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="waterReflectRose" cx="72%" cy="0%" r="45%">
+            <stop offset="0%" stop-color="#f3a6ba" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#f3a6ba" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="rimGold" x1="0%" y1="0%" x2="100%" y2="85%">
+            <stop offset="0%" stop-color="#ffeab6" stop-opacity="0.88"/>
+            <stop offset="55%" stop-color="#f7bfd2" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#ffd992" stop-opacity="0.08"/>
+          </linearGradient>
+          <linearGradient id="hillGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#090e1c"/>
+            <stop offset="100%" stop-color="#03050a"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Distant soft mountain ridge -->
+        <path d="M0,256 Q140,210 280,236 T580,226 T900,218 T1200,248 L1200,275 L0,275 Z" fill="#0d1528" opacity="0.85"/>
+
+        <!-- Calm lake water reflecting firework light -->
+        <rect x="0" y="268" width="1200" height="152" fill="url(#waterGrad)"/>
+        <rect x="0" y="268" width="1200" height="110" fill="url(#waterReflectGold)" class="water-shimmer"/>
+        <rect x="0" y="268" width="1200" height="110" fill="url(#waterReflectRose)" class="water-shimmer water-shimmer--alt"/>
+
+        <!-- Tiny distant city shoreline lights -->
+        <g fill="#f6dfa0" opacity="0.62">
+          <circle cx="95" cy="266" r="1.4"/><circle cx="118" cy="265" r="1.1"/><circle cx="134" cy="267" r="1.6"/>
+          <circle cx="212" cy="266" r="1.2"/><circle cx="240" cy="264" r="1.5"/><circle cx="268" cy="267" r="1"/>
+          <circle cx="330" cy="265" r="1.3"/><circle cx="355" cy="266" r="1.5"/><circle cx="378" cy="267" r="1.1"/>
+          <circle cx="432" cy="266" r="1.2"/><circle cx="764" cy="266" r="1.4"/><circle cx="792" cy="265" r="1.2"/>
+          <circle cx="842" cy="266" r="1.6"/><circle cx="876" cy="264" r="1.1"/><circle cx="918" cy="266" r="1.4"/>
+          <circle cx="966" cy="265" r="1.2"/><circle cx="1014" cy="266" r="1.5"/><circle cx="1078" cy="265" r="1.2"/>
+          <circle cx="1116" cy="267" r="1.4"/>
+        </g>
+
+        <!-- Foreground shimmering water ripple streaks -->
+        <g stroke="#f7e2a8" stroke-linecap="round" opacity="0.22">
+          <line x1="250" y1="286" x2="365" y2="286" stroke-width="1.2"/>
+          <line x1="280" y1="298" x2="342" y2="298" stroke-width="1"/>
+          <line x1="815" y1="290" x2="928" y2="290" stroke-width="1.2"/>
+          <line x1="848" y1="304" x2="905" y2="304" stroke-width="1"/>
+          <line x1="420" y1="292" x2="476" y2="292" stroke-width="0.9"/>
+          <line x1="712" y1="295" x2="778" y2="295" stroke-width="0.9"/>
+        </g>
+
+        <!-- Back hilltop contour -->
+        <path d="M0,342 Q260,308 600,302 Q940,308 1200,344 L1200,420 L0,420 Z" fill="url(#hillGrad)"/>
+        <!-- Soft smooth ambient glow rising behind the couple (no hard edges) -->
+        <circle cx="600" cy="240" r="135" fill="url(#coupleAura)"/>
+
+        <!-- Wooden overlook railing behind hill curve -->
+        <g stroke="#080c17" stroke-width="3.6" stroke-linecap="round" opacity="0.8">
+          <path d="M180,326 Q600,288 1020,326" fill="none" stroke-width="2.6"/>
+          <line x1="285" y1="316" x2="285" y2="352"/>
+          <line x1="418" y1="304" x2="418" y2="340"/>
+          <line x1="782" y1="304" x2="782" y2="340"/>
+          <line x1="915" y1="316" x2="915" y2="352"/>
+        </g>
+
+        <!-- ================================================================
+             ROMANTIC ANIME BOY & GIRL SILHOUETTE (Viewed from Behind)
+             Soft, natural Makoto Shinkai proportions + warm upper rim light
+             ================================================================ -->
+        <g class="couple-group" transform="translate(600, 322)">
+          <!-- ANIME BOY (Left, taller, soft layered hair, arm gently around her) -->
+          <g class="anime-boy">
+            <!-- Winter coat body & natural sloped shoulders extending cleanly into hill -->
+            <path d="M-64,34 L-61,-30 C-59,-50 -48,-62 -35,-67 L-28,-74 L-15,-74 L-9,-66 C2,-62 11,-48 13,-30 L14,34 Z" fill="#04070e"/>
+            <!-- Subtle collar line -->
+            <path d="M-36,-66 C-28,-61 -16,-61 -8,-66" stroke="rgba(247,228,166,0.22)" stroke-width="1.2" fill="none"/>
+            <!-- Warm arm gently wrapped behind her waist/back -->
+            <path d="M2,-40 C16,-32 28,-22 36,-10 L26,2 C16,-8 6,-16 -4,-22 Z" fill="#04070e"/>
+            <!-- Neck -->
+            <rect x="-29" y="-82" width="13" height="14" rx="4" fill="#04070e"/>
+            <!-- Head with smooth natural anime boy hair contour -->
+            <path d="M-23,-131
+                     C-37,-131 -49,-120 -50,-104
+                     C-51,-94 -46,-85 -40,-79
+                     C-36,-75 -31,-72 -24,-72
+                     C-14,-72 -6,-79 -3,-89
+                     C0,-97 -1,-108 -5,-117
+                     C-9,-126 -15,-131 -23,-131 Z" fill="#04070e"/>
+            <!-- Softly layered natural hair volume along sides & nape -->
+            <path d="M-50,-105 C-52,-97 -49,-89 -42,-83 L-39,-95 Z" fill="#04070e"/>
+            <path d="M-4,-111 C0,-104 0,-95 -4,-87 L-8,-99 Z" fill="#04070e"/>
+            <path d="M-38,-82 C-34,-73 -27,-70 -19,-72 L-22,-84 Z" fill="#04070e"/>
+            <!-- Subtle warm rim-light ONLY along upper crown & outer shoulder -->
+            <path d="M-60,-30 C-58,-50 -48,-62 -35,-67" stroke="url(#rimGold)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.72"/>
+            <path d="M-49,-104 C-47,-121 -36,-131 -22,-131 C-12,-131 -5,-123 -3,-110" stroke="url(#rimGold)" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.8"/>
+          </g>
+
+          <!-- ANIME GIRL (Right, head resting gently on boy's shoulder, flowing hair) -->
+          <g class="anime-girl">
+            <!-- Flowing long anime hair back layer gently swaying in the breeze -->
+            <g class="hair-breeze">
+              <path d="M18,-112
+                       C33,-113 46,-102 48,-85
+                       C50,-66 56,-48 63,-28
+                       C55,-34 49,-39 45,-45
+                       C49,-29 52,-13 51,6
+                       C42,-5 36,-18 33,-31
+                       C32,-16 30,-4 24,8
+                       C19,-6 16,-22 14,-40
+                       L6,-76 Z" fill="#04070e"/>
+              <!-- Delicate scarf tail catching the night wind -->
+              <path d="M22,-60 C38,-56 54,-50 70,-56 C62,-44 45,-41 26,-47 Z" fill="#04070e"/>
+              <path d="M22,-60 C38,-56 54,-50 70,-56" stroke="#f7c4d4" stroke-width="1.15" stroke-linecap="round" fill="none" opacity="0.58"/>
+            </g>
+            <!-- Soft tailored winter coat flaring into hill foreground -->
+            <path d="M6,34 L8,-30 C9,-47 16,-59 26,-61 C36,-61 45,-50 48,-32 L57,34 Z" fill="#04070e"/>
+            <!-- Slender neck -->
+            <path d="M17,-72 L28,-70 L27,-58 L16,-59 Z" fill="#04070e"/>
+            <!-- Head leaning softly inward toward his shoulder -->
+            <ellipse cx="19" cy="-91" rx="18.5" ry="21.5" transform="rotate(-14 19 -91)" fill="#04070e"/>
+            <!-- Soft curved cheek/hair side wisps -->
+            <path d="M3,-96 C-1,-86 0,-75 6,-68 C8,-74 10,-80 12,-86 Z" fill="#04070e"/>
+            <!-- Cute subtle side ribbon catching soft golden rim light -->
+            <path d="M28,-105 C35,-111 43,-110 42,-103 C38,-101 33,-102 28,-105 Z" fill="#04070e" stroke="rgba(247,228,166,0.68)" stroke-width="0.9"/>
+            <path d="M29,-104 C34,-100 39,-96 36,-92 C32,-95 29,-99 29,-104 Z" fill="#04070e" stroke="rgba(247,228,166,0.52)" stroke-width="0.8"/>
+            <!-- Warm upper hair & outer shoulder rim highlight only -->
+            <path d="M6,-106 C15,-116 32,-115 41,-103 C47,-94 49,-80 51,-64" stroke="url(#rimGold)" stroke-width="1.9" stroke-linecap="round" fill="none" opacity="0.85"/>
+          </g>
+        </g>
+
+        <!-- Foreground soft hill crest masking bottom edges seamlessly into darkness -->
+        <path d="M0,360 Q320,322 600,320 Q880,322 1200,362 L1200,420 L0,420 Z" fill="#03050a"/>
+        <path d="M180,342 Q600,316 1020,342" stroke="url(#rimGold)" stroke-width="1.1" fill="none" opacity="0.28"/>
+
+        <!-- Delicate swaying hill grass blades -->
+        <g class="grass-sway" stroke="#03050a" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M148,348 Q142,322 132,308"/>
+          <path d="M158,348 Q162,324 172,312"/>
+          <path d="M232,338 Q226,314 218,302"/>
+          <path d="M968,338 Q974,312 984,300"/>
+          <path d="M1044,348 Q1052,326 1062,312"/>
+          <path d="M1054,348 Q1048,330 1040,320"/>
+        </g>
+      </svg>
+    </div>
+  </section>
 </body>
 </html>

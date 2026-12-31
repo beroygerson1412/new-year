@@ -300,6 +300,7 @@ body {
 /* ============================================================================
    Main Stage
    ============================================================================ */
+/* Smoothly fade away the envelope/cards when the Midnight Toast Fireworks Scene opens */
 .stage {
   position: relative;
   z-index: 5;
@@ -312,6 +313,22 @@ body {
   justify-content: center;
   padding: 58px 16px 26px;
   gap: 18px;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+#toast-toggle:checked ~ .stage {
+  opacity: 0;
+  transform: scale(0.95) translateY(-18px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.65s ease, transform 0.65s ease, visibility 0s linear 0.65s;
+}
+
+#toast-toggle:checked ~ .fireworks,
+#toast-toggle:checked ~ .stardust,
+#toast-toggle:checked ~ .star-garland {
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
 
 /* ============================================================================
@@ -1296,6 +1313,408 @@ body {
   .env-return__kicker {
     font-size: 0.46rem;
   }
+}
+
+/* ============================================================================
+   FULL-SCREEN MIDNIGHT TOAST SCENE: Animated Fireworks & Anime Couple
+   ============================================================================ */
+.toast-cinema {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.9s;
+}
+
+#toast-toggle:checked ~ .toast-cinema {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, visibility 0s linear 0s;
+}
+
+.cinema-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #02050d 0%,
+    #081126 32%,
+    #14213e 62%,
+    #2a2237 82%,
+    #191727 100%
+  );
+  z-index: 0;
+}
+
+.cinema-horizon-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 36% at 32% 52%, rgba(245, 206, 128, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 58% 34% at 72% 48%, rgba(242, 152, 178, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 24% at 50% 68%, rgba(255, 210, 148, 0.12) 0%, transparent 72%);
+  animation: skyGlowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes skyGlowPulse {
+  0% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
+.cinema-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%, #fff8df, transparent),
+    radial-gradient(1px 1px at 14% 28%, #e4ecff, transparent),
+    radial-gradient(1.8px 1.8px at 22% 9%, #fff2c8, transparent),
+    radial-gradient(1.2px 1.2px at 30% 22%, #ffffff, transparent),
+    radial-gradient(1.4px 1.4px at 37% 14%, #fff8df, transparent),
+    radial-gradient(1px 1px at 45% 8%, #dbe6ff, transparent),
+    radial-gradient(1.6px 1.6px at 54% 16%, #fff3ca, transparent),
+    radial-gradient(1.2px 1.2px at 62% 11%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 69% 26%, #ffeec2, transparent),
+    radial-gradient(1.2px 1.2px at 76% 12%, #ffffff, transparent),
+    radial-gradient(1.8px 1.8px at 84% 20%, #fff4ce, transparent),
+    radial-gradient(1px 1px at 91% 10%, #dce7ff, transparent),
+    radial-gradient(1.3px 1.3px at 95% 32%, #fff6da, transparent),
+    radial-gradient(1.2px 1.2px at 6% 42%, #ffffff, transparent),
+    radial-gradient(1.4px 1.4px at 18% 46%, #ffeec2, transparent),
+    radial-gradient(1px 1px at 88% 44%, #e4ecff, transparent);
+  animation: starsTwinkle 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes starsTwinkle {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+/* Multi-layered CSS Launching & Exploding Fireworks */
+.cinema-fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cfw {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+}
+
+/* Staggered positions framed beautifully around the message & above the couple */
+.cfw--1 { top: 20%; left: 16%; }
+.cfw--2 { top: 24%; right: 17%; }
+.cfw--3 { top: 44%; left: 11%; }
+.cfw--4 { top: 40%; right: 10%; }
+.cfw--5 { top: 16%; left: 50%; }
+.cfw--6 { top: 34%; left: 26%; }
+
+.cfw-rocket {
+  position: absolute;
+  left: 2px;
+  top: 0;
+  width: 2.5px;
+  height: 46px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 248, 214, 0.98) 0%, rgba(247, 200, 112, 0.4) 55%, transparent 100%);
+  transform-origin: bottom center;
+  opacity: 0;
+  animation: cfwLaunch 5.4s cubic-bezier(0.2, 0.72, 0.25, 1) infinite;
+}
+
+.cfw-flash {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 236, 1) 0%, rgba(247, 214, 134, 0.65) 45%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.2);
+  animation: cfwFlash 5.4s ease-out infinite;
+}
+
+.cfw-burst {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 240, 200, 0.55));
+  animation: cfwExplode 5.4s cubic-bezier(0.12, 0.72, 0.24, 1) infinite;
+}
+
+/* Color themes for each firework */
+.cfw--1 .cfw-burst--outer {
+  box-shadow:
+    0 -72px 2px 1.2px #ffe49c, 36px -62px 2px 1.1px #ffd07a, 62px -36px 2px 1.2px #fff2cc,
+    72px 0 2px 1.2px #ffe49c, 62px 36px 2px 1.1px #ffd07a, 36px 62px 2px 1.2px #fff2cc,
+    0 72px 2px 1.2px #ffe49c, -36px 62px 2px 1.1px #ffd07a, -62px 36px 2px 1.2px #fff2cc,
+    -72px 0 2px 1.2px #ffe49c, -62px -36px 2px 1.1px #ffd07a, -36px -62px 2px 1.2px #fff2cc;
+}
+.cfw--1 .cfw-burst--inner {
+  box-shadow:
+    18px -44px 1.5px 1px #fff8df, 44px -18px 1.5px 1px #ffc28e, 44px 18px 1.5px 1px #fff8df,
+    18px 44px 1.5px 1px #ffc28e, -18px 44px 1.5px 1px #fff8df, -44px 18px 1.5px 1px #ffc28e,
+    -44px -18px 1.5px 1px #fff8df, -18px -44px 1.5px 1px #ffc28e;
+}
+
+.cfw--2 .cfw-burst--outer {
+  box-shadow:
+    0 -78px 2px 1.2px #ffb3c6, 39px -67px 2px 1.2px #ffe8b0, 67px -39px 2px 1.2px #ff9eb8,
+    78px 0 2px 1.2px #ffb3c6, 67px 39px 2px 1.2px #ffe8b0, 39px 67px 2px 1.2px #ff9eb8,
+    0 78px 2px 1.2px #ffb3c6, -39px 67px 2px 1.2px #ffe8b0, -67px 39px 2px 1.2px #ff9eb8,
+    -78px 0 2px 1.2px #ffb3c6, -67px -39px 2px 1.2px #ffe8b0, -39px -67px 2px 1.2px #ff9eb8;
+}
+.cfw--2 .cfw-burst--inner {
+  box-shadow:
+    0 -42px 1.5px 1px #fff2f6, 30px -30px 1.5px 1px #ffd988, 42px 0 1.5px 1px #fff2f6,
+    30px 30px 1.5px 1px #ffd988, 0 42px 1.5px 1px #fff2f6, -30px 30px 1.5px 1px #ffd988,
+    -42px 0 1.5px 1px #fff2f6, -30px -30px 1.5px 1px #ffd988;
+}
+
+.cfw--3 .cfw-burst--outer {
+  box-shadow:
+    0 -62px 2px 1.1px #a6d8ff, 31px -54px 2px 1.1px #fff2c6, 54px -31px 2px 1.1px #90cbff,
+    62px 0 2px 1.1px #a6d8ff, 54px 31px 2px 1.1px #fff2c6, 31px 54px 2px 1.1px #90cbff,
+    0 62px 2px 1.1px #a6d8ff, -31px 54px 2px 1.1px #fff2c6, -54px 31px 2px 1.1px #90cbff,
+    -62px 0 2px 1.1px #a6d8ff, -54px -31px 2px 1.1px #fff2c6, -31px -54px 2px 1.1px #90cbff;
+}
+.cfw--3 .cfw-burst--inner {
+  box-shadow:
+    20px -30px 1.5px 0.9px #eef7ff, 30px 20px 1.5px 0.9px #ffe49c,
+    -20px 30px 1.5px 0.9px #eef7ff, -30px -20px 1.5px 0.9px #ffe49c;
+}
+
+.cfw--4 .cfw-burst--outer {
+  box-shadow:
+    0 -68px 2px 1.2px #ffd399, 34px -59px 2px 1.1px #fff5d4, 59px -34px 2px 1.2px #ffab91,
+    68px 0 2px 1.2px #ffd399, 59px 34px 2px 1.1px #fff5d4, 34px 59px 2px 1.2px #ffab91,
+    0 68px 2px 1.2px #ffd399, -34px 59px 2px 1.1px #fff5d4, -59px 34px 2px 1.2px #ffab91,
+    -68px 0 2px 1.2px #ffd399, -59px -34px 2px 1.1px #fff5d4, -34px -59px 2px 1.2px #ffab91;
+}
+.cfw--4 .cfw-burst--inner {
+  box-shadow:
+    0 -36px 1.5px 1px #fff8e2, 26px -26px 1.5px 1px #ffcab8, 36px 0 1.5px 1px #fff8e2,
+    26px 26px 1.5px 1px #ffcab8, 0 36px 1.5px 1px #fff8e2, -26px 26px 1.5px 1px #ffcab8,
+    -36px 0 1.5px 1px #fff8e2, -26px -26px 1.5px 1px #ffcab8;
+}
+
+.cfw--5 .cfw-burst--outer {
+  box-shadow:
+    0 -58px 2px 1.1px #fff0b8, 29px -50px 2px 1px #f8b4c6, 50px -29px 2px 1.1px #fff0b8,
+    58px 0 2px 1.1px #f8b4c6, 50px 29px 2px 1.1px #fff0b8, 29px 50px 2px 1px #f8b4c6,
+    0 58px 2px 1.1px #fff0b8, -29px 50px 2px 1px #f8b4c6, -50px 29px 2px 1.1px #fff0b8,
+    -58px 0 2px 1.1px #f8b4c6, -50px -29px 2px 1.1px #fff0b8, -29px -50px 2px 1px #f8b4c6;
+}
+.cfw--5 .cfw-burst--inner {
+  box-shadow:
+    0 -32px 1.5px 0.9px #ffffff, 24px -22px 1.5px 0.9px #ffe08a, 32px 0 1.5px 0.9px #ffffff,
+    24px 22px 1.5px 0.9px #ffe08a, 0 32px 1.5px 0.9px #ffffff, -24px 22px 1.5px 0.9px #ffe08a,
+    -32px 0 1.5px 0.9px #ffffff, -24px -22px 1.5px 0.9px #ffe08a;
+}
+
+.cfw--6 .cfw-burst--outer {
+  box-shadow:
+    0 -54px 2px 1.1px #e2b8ff, 27px -47px 2px 1px #fff2cc, 47px -27px 2px 1.1px #ffb8d1,
+    54px 0 2px 1.1px #e2b8ff, 47px 27px 2px 1px #fff2cc, 27px 47px 2px 1.1px #ffb8d1,
+    0 54px 2px 1.1px #e2b8ff, -27px 47px 2px 1px #fff2cc, -47px 27px 2px 1.1px #ffb8d1,
+    -54px 0 2px 1.1px #e2b8ff, -47px -27px 2px 1px #fff2cc, -27px -47px 2px 1.1px #ffb8d1;
+}
+.cfw--6 .cfw-burst--inner {
+  box-shadow:
+    16px -24px 1.5px 0.9px #fff8e8, 24px 16px 1.5px 0.9px #f4d8ff,
+    -16px 24px 1.5px 0.9px #fff8e8, -24px -16px 1.5px 0.9px #f4d8ff;
+}
+
+/* Staggered firework cycles so the night sky always bursts organically */
+.cfw--1 .cfw-rocket, .cfw--1 .cfw-flash, .cfw--1 .cfw-burst { animation-delay: 0s; }
+.cfw--2 .cfw-rocket, .cfw--2 .cfw-flash, .cfw--2 .cfw-burst { animation-delay: -1.8s; }
+.cfw--3 .cfw-rocket, .cfw--3 .cfw-flash, .cfw--3 .cfw-burst { animation-delay: -3.1s; }
+.cfw--4 .cfw-rocket, .cfw--4 .cfw-flash, .cfw--4 .cfw-burst { animation-delay: -4.2s; }
+.cfw--5 .cfw-rocket, .cfw--5 .cfw-flash, .cfw--5 .cfw-burst { animation-delay: -0.9s; }
+.cfw--6 .cfw-rocket, .cfw--6 .cfw-flash, .cfw--6 .cfw-burst { animation-delay: -2.5s; }
+
+@keyframes cfwLaunch {
+  0% { transform: translateY(42vh) scaleY(1); opacity: 0; }
+  6% { opacity: 0.95; }
+  20% { transform: translateY(0) scaleY(0.5); opacity: 0.9; }
+  23%, 100% { transform: translateY(-6px) scaleY(0.1); opacity: 0; }
+}
+
+@keyframes cfwFlash {
+  0%, 19% { opacity: 0; transform: scale(0.1); }
+  22% { opacity: 1; transform: scale(2.2); }
+  30%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes cfwExplode {
+  0%, 20% { transform: scale(0.08) translateY(0); opacity: 0; }
+  24% { opacity: 1; }
+  58% { transform: scale(1.28) translateY(10px); opacity: 0.85; }
+  80%, 100% { transform: scale(1.56) translateY(28px); opacity: 0; }
+}
+
+/* Floating Midnight Toast Message (Positioned clearly above the couple) */
+.cinema-message {
+  position: relative;
+  z-index: 6;
+  margin-top: clamp(28px, 8vh, 72px);
+  width: min(90vw, 560px);
+  padding: 24px 30px 20px;
+  border-radius: 14px;
+  text-align: center;
+  background: rgba(8, 13, 28, 0.56);
+  border: 1px solid rgba(244, 224, 168, 0.34);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48), 0 0 36px rgba(247, 228, 166, 0.12);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cinema-kicker {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(247, 228, 166, 0.88);
+}
+
+.cinema-script {
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 5.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 18px rgba(247, 228, 166, 0.42);
+}
+
+.cinema-body {
+  font-family: var(--font-body);
+  font-size: clamp(1.04rem, 2.2vw, 1.2rem);
+  line-height: 1.56;
+  color: #f8eed8;
+  max-width: 44ch;
+}
+
+.cinema-signature {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: rgba(244, 224, 168, 0.86);
+  margin-top: 2px;
+}
+
+.cinema-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 7px 20px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #161822;
+  background: linear-gradient(135deg, #f6e2a2 0%, #cca24c 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.cinema-back-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+/* Lakeside Hilltop + Anime Couple Silhouette */
+.cinema-landscape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(240px, 44vh, 420px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.couple-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.water-shimmer {
+  animation: shimmerPulse 4.6s ease-in-out infinite alternate;
+}
+
+.water-shimmer--alt {
+  animation-delay: 2.1s;
+}
+
+@keyframes shimmerPulse {
+  0% { opacity: 0.35; }
+  100% { opacity: 0.9; }
+}
+
+.hair-breeze {
+  transform-origin: 24px -72px;
+  animation: gentleBreeze 4.8s ease-in-out infinite;
+}
+
+@keyframes gentleBreeze {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.4deg); }
+}
+
+.grass-sway {
+  transform-origin: center bottom;
+  animation: grassMove 5.2s ease-in-out infinite;
+}
+
+@keyframes grassMove {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(1.8deg); }
+}
+
+@media (max-width: 680px) {
+  .cinema-message {
+    margin-top: clamp(20px, 6vh, 42px);
+    padding: 18px 20px 16px;
+  }
+
+  .cinema-landscape {
+    height: clamp(210px, 38vh, 300px);
+  }
+
+  /* Frame bursts prominently in the open starry sky between card & couple */
+  .cfw--1 { top: 50%; left: 22%; }
+  .cfw--2 { top: 56%; right: 20%; }
+  .cfw--3 { top: 64%; left: 16%; }
+  .cfw--4 { top: 48%; right: 18%; }
+  .cfw--5 { top: 44%; left: 50%; }
+  .cfw--6 { top: 60%; left: 36%; }
 }
 
 /* ============================================================================
